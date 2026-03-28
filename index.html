@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>D On Groups — Next Steps Checklist</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Sarabun', 'Segoe UI', sans-serif;
+    font-size: 15px;
+    background: #f5f5f0;
+    color: #1a1a1a;
+    min-height: 100vh;
+    padding: 2rem 1rem;
+  }
+  @import url('https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600&display=swap');
+
+  .container { max-width: 720px; margin: 0 auto; }
+
+  /* Header */
+  .header { background: #0f2d52; border-radius: 14px; padding: 24px 28px; margin-bottom: 24px; }
+  .header-tag { font-size: 11px; font-weight: 600; color: #fff; background: #1D9E75; padding: 3px 12px; border-radius: 20px; display: inline-block; margin-bottom: 12px; letter-spacing: .5px; }
+  .header h1 { font-size: 22px; font-weight: 600; color: #fff; margin-bottom: 4px; }
+  .header p { font-size: 13px; color: #9ab8d4; }
+
+  /* Progress */
+  .progress-card { background: #fff; border-radius: 12px; padding: 18px 22px; margin-bottom: 20px; border: 1px solid #e5edf5; }
+  .progress-row { display: flex; align-items: center; gap: 14px; }
+  .prog-bar-bg { flex: 1; height: 8px; background: #eef2f8; border-radius: 4px; overflow: hidden; }
+  .prog-bar-fill { height: 100%; border-radius: 4px; background: #1D9E75; transition: width .4s ease; }
+  .prog-text { font-size: 13px; font-weight: 500; color: #555; white-space: nowrap; min-width: 110px; text-align: right; }
+  .prog-pct { font-size: 26px; font-weight: 600; color: #1D9E75; margin-top: 10px; }
+  .prog-sub { font-size: 12px; color: #888; }
+
+  /* Phase */
+  .phase { margin-bottom: 18px; }
+  .phase-header { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; padding: 0 4px; }
+  .phase-dot { width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 600; flex-shrink: 0; text-align: center; line-height: 1.3; }
+  .ph-0 { background: #fde8e8; color: #c0392b; }
+  .ph-1 { background: #fff3cd; color: #856404; }
+  .ph-2 { background: #dbeafe; color: #1e40af; }
+  .ph-3 { background: #dcfce7; color: #166534; }
+  .phase-label { font-size: 15px; font-weight: 600; color: #0f2d52; }
+  .phase-timing { margin-left: auto; font-size: 11px; color: #777; background: #f0f4fa; padding: 3px 12px; border-radius: 20px; white-space: nowrap; }
+
+  /* Items */
+  .items { display: flex; flex-direction: column; gap: 8px; padding-left: 48px; }
+  .item {
+    display: flex; align-items: flex-start; gap: 12px;
+    background: #fff; border: 1px solid #e5edf5;
+    border-radius: 10px; padding: 12px 14px;
+    cursor: pointer; transition: border-color .15s, opacity .2s;
+    user-select: none;
+  }
+  .item:hover { border-color: #b0c4de; }
+  .item.done { opacity: .55; }
+  .item.done .item-title { text-decoration: line-through; color: #888; }
+  .check {
+    width: 20px; height: 20px; border-radius: 5px;
+    border: 2px solid #c5d2e0; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    transition: all .15s; margin-top: 1px;
+  }
+  .item.done .check { background: #1D9E75; border-color: #1D9E75; }
+  .check svg { opacity: 0; transition: opacity .15s; }
+  .item.done .check svg { opacity: 1; }
+  .item-body { flex: 1; }
+  .item-title { font-size: 13.5px; font-weight: 500; color: #1a1a1a; line-height: 1.5; }
+  .item-note { font-size: 12px; color: #666; margin-top: 4px; line-height: 1.6; }
+  .badge { display: inline-block; font-size: 10px; font-weight: 600; padding: 1px 8px; border-radius: 10px; margin-left: 7px; vertical-align: middle; }
+  .badge-hot { background: #fde8e8; color: #c0392b; }
+  .badge-tip { background: #dbeafe; color: #1e40af; }
+
+  /* Done banner */
+  .done-banner {
+    display: none; background: #dcfce7; border: 1px solid #86efac;
+    border-radius: 12px; padding: 20px; text-align: center; margin-top: 24px;
+  }
+  .done-banner.show { display: block; }
+  .done-banner p { font-size: 16px; font-weight: 600; color: #166534; }
+  .done-banner small { font-size: 13px; color: #166534; opacity: .8; }
+
+  /* Footer */
+  .footer { text-align: center; margin-top: 28px; font-size: 11px; color: #aaa; }
+
+  @media (max-width: 540px) {
+    .items { padding-left: 0; }
+    .phase-timing { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="header">
+    <div class="header-tag">Roadmap — หลังตกลงหุ้นส่วน</div>
+    <h1>D On Groups — Next Steps</h1>
+    <p>กด tick แต่ละข้อเพื่อติดตามความคืบหน้าได้เลยครับ</p>
+  </div>
+
+  <div class="progress-card">
+    <div class="progress-row">
+      <div style="flex:1">
+        <div class="prog-bar-bg"><div class="prog-bar-fill" id="prog" style="width:0%"></div></div>
+      </div>
+      <div class="prog-text" id="prog-text">0 / 16 เสร็จแล้ว</div>
+    </div>
+    <div class="prog-pct" id="prog-pct">0%</div>
+    <div class="prog-sub">ความคืบหน้าโดยรวม</div>
+  </div>
+
+  <!-- Phase 1 -->
+  <div class="phase">
+    <div class="phase-header">
+      <div class="phase-dot ph-0">สัปดาห์<br>ที่ 1</div>
+      <div class="phase-label">ปิดข้อตกลงและจัดการเอกสาร</div>
+      <div class="phase-timing">สัปดาห์ที่ 1</div>
+    </div>
+    <div class="items">
+      <div class="item" onclick="toggle(this)">
+        <div class="check"><svg width="12" height="12" viewBox="0 0 12 12"><polyline points="1.5,6 4.5,9 10.5,2.5" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="item-body">
+          <div class="item-title">กรอก + ลงนามสัญญาหุ้นส่วน<span class="badge badge-hot">สำคัญมาก</span></div>
+          <div class="item-note">ใช้ไฟล์ dongroups_agreement.pdf ที่ทำไว้ กรอกสัดส่วนหุ้น มูลค่าอุปกรณ์ช่างของเพื่อน และลงนามทั้งสองฝ่ายพร้อมพยาน</div>
+        </div>
+      </div>
+      <div class="item" onclick="toggle(this)">
+        <div class="check"><svg width="12" height="12" viewBox="0 0 12 12"><polyline points="1.5,6 4.5,9 10.5,2.5" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="item-body">
+          <div class="item-title">ตีราคาอุปกรณ์ช่างของเพื่อนให้ชัด</div>
+          <div class="item-note">นับรายการอุปกรณ์ เช็คราคาตลาด แล้วระบุมูลค่าในสัญญา เพื่อคำนวณสัดส่วนหุ้นที่เป็นธรรมกับทั้งสองฝ่าย</div>
+        </div>
+      </div>
+      <div class="item" onclick="toggle(this)">
+        <div class="check"><svg width="12" height="12" viewBox="0 0 12 12"><polyline points="1.5,6 4.5,9 10.5,2.5" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="item-body">
+          <div class="item-title">จดทะเบียนห้างหุ้นส่วนจำกัด</div>
+          <div class="item-note">ยื่นที่สำนักงานพาณิชย์จังหวัด หรือผ่านระบบออนไลน์ DBD (bizportal.go.th) ค่าธรรมเนียมประมาณ 1,000–2,000 บาท</div>
+        </div>
+      </div>
+      <div class="item" onclick="toggle(this)">
+        <div class="check"><svg width="12" height="12" viewBox="0 0 12 12"><polyline points="1.5,6 4.5,9 10.5,2.5" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="item-body">
+          <div class="item-title">เปิดบัญชีธนาคารธุรกิจ</div>
+          <div class="item-note">ใช้ชื่อนิติบุคคล ให้ทั้งสองคนมีสิทธิ์ตรวจสอบ แนะนำ SCB / Kasikorn สำหรับ SME มี App ติดตามง่าย</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Phase 2 -->
+  <div class="phase">
+    <div class="phase-header">
+      <div class="phase-dot ph-1">สัปดาห์<br>ที่ 2</div>
+      <div class="phase-label">เตรียมสต็อกและเครื่องมือ</div>
+      <div class="phase-timing">สัปดาห์ที่ 2</div>
+    </div>
+    <div class="items">
+      <div class="item" onclick="toggle(this)">
+        <div class="check"><svg width="12" height="12" viewBox="0 0 12 12"><polyline points="1.5,6 4.5,9 10.5,2.5" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="item-body">
+          <div class="item-title">สั่งซื้อสต็อกแบตเตอรี่ชุดแรก (~70,000 บาท)</div>
+          <div class="item-note">เน้น 12V/7Ah, 9Ah, 17Ah ก่อน เป็นขนาดที่ขายได้บ่อยสุด สั่งจาก Supplier โดยตรงเพื่อต้นทุนที่ดีกว่า</div>
+        </div>
+      </div>
+      <div class="item" onclick="toggle(this)">
+        <div class="check"><svg width="12" height="12" viewBox="0 0 12 12"><polyline points="1.5,6 4.5,9 10.5,2.5" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="item-body">
+          <div class="item-title">จัดหาอุปกรณ์ช่างที่ยังขาด</div>
+          <div class="item-note">หักมูลค่าอุปกรณ์ที่เพื่อนมีอยู่แล้ว ซื้อเพิ่มเฉพาะที่ขาด เช่น Battery Load Tester และกล่องเก็บของในรถ</div>
+        </div>
+      </div>
+      <div class="item" onclick="toggle(this)">
+        <div class="check"><svg width="12" height="12" viewBox="0 0 12 12"><polyline points="1.5,6 4.5,9 10.5,2.5" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="item-body">
+          <div class="item-title">จัดระบบรถสำหรับขนส่งและลงงาน</div>
+          <div class="item-note">ติดตั้งชั้นวาง ลัง หรือ rack ในรถสำหรับเก็บแบตฯ อย่างปลอดภัย และซื้อบรรจุภัณฑ์สำหรับแบตฯ เก่าที่รับกลับมา</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Phase 3 -->
+  <div class="phase">
+    <div class="phase-header">
+      <div class="phase-dot ph-2">สัปดาห์<br>ที่ 3</div>
+      <div class="phase-label">ปรับปรุงช่องทางดิจิทัล</div>
+      <div class="phase-timing">สัปดาห์ที่ 3</div>
+    </div>
+    <div class="items">
+      <div class="item" onclick="toggle(this)">
+        <div class="check"><svg width="12" height="12" viewBox="0 0 12 12"><polyline points="1.5,6 4.5,9 10.5,2.5" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="item-body">
+          <div class="item-title">อัปเดตเว็บ dongroups.com ให้น่าเชื่อถือขึ้น<span class="badge badge-tip">แนะนำ</span></div>
+          <div class="item-note">เพิ่มรูปทีมงาน รูปงานจริง ราคาบริการ และ Google Map ปักหมุด พิจารณาย้ายจาก Google Sites ไป WordPress เพื่อ SEO ที่ดีกว่า</div>
+        </div>
+      </div>
+      <div class="item" onclick="toggle(this)">
+        <div class="check"><svg width="12" height="12" viewBox="0 0 12 12"><polyline points="1.5,6 4.5,9 10.5,2.5" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="item-body">
+          <div class="item-title">เปิด Line Official Account และ Google Business Profile</div>
+          <div class="item-note">ลูกค้าไทยนิยมติดต่อผ่าน Line มากที่สุด และ Google Business ช่วยให้คนหาเจอเวลา Search "ช่าง UPS ใกล้ฉัน" ได้โดยตรง</div>
+        </div>
+      </div>
+      <div class="item" onclick="toggle(this)">
+        <div class="check"><svg width="12" height="12" viewBox="0 0 12 12"><polyline points="1.5,6 4.5,9 10.5,2.5" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="item-body">
+          <div class="item-title">เริ่ม Google Ads ด้วยงบ 5,000 บาท/เดือน</div>
+          <div class="item-note">คีย์เวิร์ดหลัก: "เปลี่ยนแบตเตอรี่ UPS", "ช่าง UPS [จังหวัด]", "บริการ PM UPS" เป็น Keyword ที่คนพร้อมจ้างจริงๆ ไม่ใช่แค่หาข้อมูล</div>
+        </div>
+      </div>
+      <div class="item" onclick="toggle(this)">
+        <div class="check"><svg width="12" height="12" viewBox="0 0 12 12"><polyline points="1.5,6 4.5,9 10.5,2.5" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="item-body">
+          <div class="item-title">ทำใบเสนอราคาและเอกสารมาตรฐาน</div>
+          <div class="item-note">ใบเสนอราคา, ใบส่งงาน, ใบรับประกัน และสัญญา PM รายปี พร้อมโลโก้ ทำด้วย Canva หรือ Word ได้เลย</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Phase 4 -->
+  <div class="phase">
+    <div class="phase-header">
+      <div class="phase-dot ph-3">เดือน<br>ที่ 1+</div>
+      <div class="phase-label">เปิดรับงานและสร้างฐานลูกค้า</div>
+      <div class="phase-timing">เดือนที่ 1 เป็นต้นไป</div>
+    </div>
+    <div class="items">
+      <div class="item" onclick="toggle(this)">
+        <div class="check"><svg width="12" height="12" viewBox="0 0 12 12"><polyline points="1.5,6 4.5,9 10.5,2.5" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="item-body">
+          <div class="item-title">Cold Call อาคารสำนักงานและโรงงาน 20 แห่งแรก</div>
+          <div class="item-note">เสนอ "ตรวจสอบ UPS ฟรี" เพื่อเปิดประตู ไม่ต้องรอให้ลูกค้าโทรหา ให้ทีมโทรหาลูกค้าก่อนเลย</div>
+        </div>
+      </div>
+      <div class="item" onclick="toggle(this)">
+        <div class="check"><svg width="12" height="12" viewBox="0 0 12 12"><polyline points="1.5,6 4.5,9 10.5,2.5" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="item-body">
+          <div class="item-title">ถ่ายรูป/วิดีโอทุกงานที่ลงมือ</div>
+          <div class="item-note">ก่อน-หลัง ทุกงาน เอาไว้โพสต์ใน Line OA และ Facebook ฟรี เป็น Social Proof ที่สำคัญที่สุดในช่วงเริ่มต้น</div>
+        </div>
+      </div>
+      <div class="item" onclick="toggle(this)">
+        <div class="check"><svg width="12" height="12" viewBox="0 0 12 12"><polyline points="1.5,6 4.5,9 10.5,2.5" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="item-body">
+          <div class="item-title">สรุปบัญชีร่วมกันทุกสิ้นเดือน<span class="badge badge-hot">สำคัญ</span></div>
+          <div class="item-note">นัดคุยกันทุกเดือน ดูรายได้ ต้นทุน และกำไรจริงๆ เทียบกับแผน ถ้าต่ำกว่าเป้าให้หาสาเหตุทันที ไม่ปล่อยให้ผ่านไป 2 เดือน</div>
+        </div>
+      </div>
+      <div class="item" onclick="toggle(this)">
+        <div class="check"><svg width="12" height="12" viewBox="0 0 12 12"><polyline points="1.5,6 4.5,9 10.5,2.5" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="item-body">
+          <div class="item-title">เสนอ Package PM รายปีตั้งแต่งานที่ 5 เป็นต้นไป</div>
+          <div class="item-note">ลูกค้าที่ใช้บริการแล้วพอใจคือโอกาสทอง เสนอสัญญา Annual Maintenance 3,000–8,000 บาท/ปี/เครื่อง เพื่อสร้างรายได้ประจำ</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="done-banner" id="done-banner">
+    <p>🎉 ทุกขั้นตอนเสร็จสมบูรณ์แล้ว!</p>
+    <small>D On Groups พร้อมรับงานและสร้างรายได้ได้เลยครับ</small>
+  </div>
+
+  <div class="footer">D On Groups — Business Roadmap · จัดทำเพื่อใช้ภายในทีม</div>
+</div>
+
+<script>
+  const total = document.querySelectorAll('.item').length;
+
+  function toggle(el) {
+    el.classList.toggle('done');
+    update();
+  }
+
+  function update() {
+    const done = document.querySelectorAll('.item.done').length;
+    const pct = Math.round(done / total * 100);
+    document.getElementById('prog').style.width = pct + '%';
+    document.getElementById('prog-text').textContent = done + ' / ' + total + ' เสร็จแล้ว';
+    document.getElementById('prog-pct').textContent = pct + '%';
+    document.getElementById('done-banner').classList.toggle('show', done === total);
+  }
+
+  update();
+</script>
+</body>
+</html>
